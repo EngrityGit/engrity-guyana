@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand palette */
+  --color-brand: #0071fe;          /* H1s, accents, large display text */
+  --color-brand-strong: #0068eb;   /* button backgrounds (AA contrast with white text) */
+  --color-brand-ink: #0058c9;      /* small blue text on white / cards (AA) */
+  --color-surface: #ecf0f8;        /* card background */
+  --color-tint: #cee7ff;           /* occasional highlight card background */
+  --color-ink: #1b1b1b;            /* paragraph text */
+  --color-navy: #252679;           /* from the logo wordmark */
+  --color-signal: #ea1e2b;         /* from the logo wings — used sparingly */
+  --color-line: #d8e0ee;
+
+  --radius-card: 1.75rem;
+  --shadow-soft: 0 1px 2px rgb(27 27 27 / 0.04), 0 12px 32px -12px rgb(0 113 254 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(27 27 27 / 0.05), 0 24px 48px -16px rgb(0 113 254 / 0.28);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-hero-in: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes hero-in {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+}
+
+/* ---------- Base ---------- */
+html { color-scheme: light; -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1, h2, h3, h4 { font-family: var(--font-sans); letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; }
+h1 { color: var(--color-brand); font-weight: 800; }
+p { text-wrap: pretty; }
+::selection { background: var(--color-brand); color: #fff; }
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; border-radius: 6px; }
+img, svg, video { max-width: 100%; }
+
+/* ---------- Fluid type scale ---------- */
+.text-display { font-size: clamp(2.25rem, 1.3rem + 3.3vw, 4.1rem); line-height: 1.02; letter-spacing: -0.035em; }
+.text-h1 { font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.25rem); line-height: 1.04; letter-spacing: -0.03em; }
+.text-h2 { font-size: clamp(1.9rem, 1.25rem + 2.4vw, 3.25rem); line-height: 1.08; letter-spacing: -0.028em; }
+.text-h3 { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem); line-height: 1.2; letter-spacing: -0.02em; }
+.text-lead { font-size: clamp(1.125rem, 1.04rem + 0.4vw, 1.375rem); line-height: 1.6; }
+
+/* ---------- Animation initial states (only when JS is running) ---------- */
+html.js [data-reveal] { opacity: 0; transform: translateY(36px); }
+html.js [data-reveal="left"] { transform: translateX(-48px); }
+html.js [data-reveal="right"] { transform: translateX(48px); }
+html.js [data-reveal="scale"] { transform: scale(0.94); }
+html.js [data-reveal="fade"] { transform: none; }
+html.js [data-stagger] > * { opacity: 0; transform: translateY(32px); }
+html.js [data-scrub] .word { opacity: 0.16; }
+html.reduce-motion [data-reveal],
+html.reduce-motion [data-stagger] > *,
+html.reduce-motion [data-scrub] .word { opacity: 1 !important; transform: none !important; }
+
+/* Hero entrance is pure CSS so text paints immediately (good LCP) */
+.hero-in { animation: var(--animate-hero-in); animation-delay: calc(var(--d, 0) * 1ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in, .animate-marquee, .animate-float { animation: none !important; }
+}
+
+/* ---------- Lenis ---------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* ---------- Utilities ---------- */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(0 113 254 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 113 254 / 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+.prose-engrity { font-size: 1.125rem; line-height: 1.8; }
+.prose-engrity > * + * { margin-top: 1.4em; }
+.prose-engrity h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem); color: var(--color-ink); font-weight: 800; margin-top: 2.2em; scroll-margin-top: 7rem; }
+.prose-engrity h3 { font-size: 1.35rem; color: var(--color-ink); font-weight: 700; margin-top: 1.8em; }
+.prose-engrity a { color: var(--color-brand-ink); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.prose-engrity ul, .prose-engrity ol { padding-left: 1.4em; }
+.prose-engrity ul { list-style: disc; }
+.prose-engrity ol { list-style: decimal; }
+.prose-engrity li + li { margin-top: 0.5em; }
+.prose-engrity li::marker { color: var(--color-brand); font-weight: 700; }
+.prose-engrity strong { font-weight: 700; }
+
+/* ---------- Failsafe: never leave content hidden if JS animations fail ---------- */
+html.reveal-failsafe [data-reveal],
+html.reveal-failsafe [data-stagger] > *,
+html.reveal-failsafe [data-scrub] .word { opacity: 1 !important; transform: none !important; transition: opacity .6s; }
+
+/* ---------- Card spotlight (driven by GSAP pointer tracking) ---------- */
+[data-tilt] { position: relative; will-change: transform; }
+[data-tilt]::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(0 113 254 / 0.12), transparent 60%);
+  transition: opacity .4s;
+}
+@media (hover: hover) { [data-tilt]:hover::after { opacity: 1; } }
+
+/* ---------- Hero corner notch (inverted-corner cut-out, from engrity.com hero) ---------- */
+.hero-notch {
+  --r: 20px;
+  position: absolute; bottom: -1px; left: -1px; z-index: 20;
+  display: flex; align-items: center; gap: 22px; height: 76px; padding: 0 32px;
+  background: #fff; border-top-right-radius: var(--r);
+}
+.hero-notch::before, .hero-notch::after {
+  content: ""; position: absolute; width: var(--r); height: var(--r);
+  background: radial-gradient(circle at 100% 0%, transparent calc(var(--r) - 1px), #fff var(--r));
+}
+.hero-notch::before { top: calc(var(--r) * -1); left: 1px; }
+.hero-notch::after { bottom: 1px; right: calc(var(--r) * -1); }
+.hero-notch-icon { color: #222; transition: color .3s, transform .3s; display: inline-flex; }
+.hero-notch-icon:hover { color: var(--color-brand); transform: translateY(-2px); }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@media (max-width: 767px) { .hero-notch { height: 66px; padding: 0 24px; gap: 18px; } }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
