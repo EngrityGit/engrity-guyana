@@ -83,7 +83,7 @@ export default function HomePage() {
         lead="We bring international inspection practice and a genuine commitment to Guyana’s workforce — so your project is checked properly and local people grow with it."
         checks={["Evidence-based findings", "Aligned with ASME, API, AWS, ASTM, ISO", "Inspection, training and staffing in one team", "Local workforce development"]}
         rows={[{ title: "Inspection & Testing", href: "/inspection" }, { title: "Independent Compliance Verification", href: "/compliance" }, { title: "Training & Skilled Staffing", href: "/training" }]}
-        image="steelCrew"
+        image="feature"
         cta={{ label: "Talk to our team", href: "/book-consultation" }}
       />
 

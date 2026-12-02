@@ -14,12 +14,12 @@ function LinkedInIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden className="size-[22px] fill-current"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>;
 }
 
-/** Full-bleed rounded video hero with typewriter line and corner notch (modelled on engrity.com). */
 export function HomeHero() {
   const [text, setText] = useState(words[0]);
+  const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  // Typewriter (static first word is server-rendered; animation starts after load)
+  // Typewriter
   useEffect(() => {
     if (document.documentElement.classList.contains("reduce-motion")) return;
     let w = 0, c = words[0].length, del = true, t: ReturnType<typeof setTimeout>;
@@ -35,30 +35,64 @@ export function HomeHero() {
     return () => clearTimeout(t);
   }, []);
 
-  // Load the video only after the page has painted (keeps LCP/TBT low); skip on Data Saver / reduced motion
+  // Video load & play
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
     const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
     if (nav.connection?.saveData || document.documentElement.classList.contains("reduce-motion")) return;
-    const start = () => { v.src = heroMedia.video; v.load(); v.play().catch(() => {}); };
-    if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
+
+    const start = () => { 
+      v.src = heroMedia.video; 
+      v.load(); 
+      v.play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {}); 
+    };
+
+    if (document.readyState === "complete") start(); 
+    else window.addEventListener("load", start, { once: true });
+
     return () => window.removeEventListener("load", start);
   }, []);
 
   return (
     <section aria-label="Introduction" className="bg-white p-2.5 md:p-4">
-      <div className="relative isolate flex min-h-[620px] flex-col justify-center overflow-hidden rounded-[20px] bg-[#06122b] px-6 pt-16 pb-36 md:h-[calc(100svh-120px)] md:max-h-[860px] md:min-h-[640px] md:px-[6%] md:pb-24">
-        {/* Poster (LCP) + video */}
+      <div className="relative isolate flex min-h-[620px] flex-col justify-center overflow-hidden rounded-[20px] bg-black px-6 pt-16 pb-36 md:h-[calc(100svh-120px)] md:max-h-[860px] md:min-h-[640px] md:px-[6%] md:pb-24">
+        
+        {/* 1. Poster image: HIDES completely when video is playing so the building never bleeds through */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={heroMedia.poster} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 -z-30 size-full object-cover" />
-        <video ref={videoRef} muted loop playsInline preload="none" poster={heroMedia.poster} aria-hidden className="absolute inset-0 -z-20 size-full object-cover opacity-90 saturate-110" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.5)_50%,rgb(0_0_0/0.2)_100%)] max-md:bg-[linear-gradient(180deg,rgb(0_0_0/0.78),rgb(0_0_0/0.6))]" />
+        <img 
+          src={heroMedia.poster} 
+          alt="" 
+          fetchPriority="high" 
+          decoding="async" 
+          className={`absolute inset-0 -z-30 size-full object-cover ${isPlaying ? "hidden" : "block"}`} 
+        />
 
-        <div className="relative z-10 max-w-4xl">
+        {/* 2. Video: kept at opacity-90 with saturate-110 */}
+        <video 
+          ref={videoRef} 
+          muted 
+          loop 
+          playsInline 
+          preload="none" 
+          aria-hidden 
+          onPlaying={() => setIsPlaying(true)}
+          className="absolute inset-0 -z-20 size-full object-cover opacity-90 saturate-110" 
+        />
+
+        {/* 3. Black overlay: soft dark tint across the video for text readability */}
+        <div 
+          aria-hidden 
+          className="pointer-events-none absolute inset-0 -z-10 bg-black/40" 
+        />
+
+        {/* Text content */}
+        <div className="relative z-10 max-w-5xl">
           <p className="hero-in text-sm font-semibold uppercase tracking-[0.18em] text-white md:text-lg" style={d(0)}>Engrity Guyana</p>
           <h1 className="hero-in mt-3 text-[clamp(2.1rem,1.2rem+3.6vw,4.4rem)] leading-[1.04] font-extrabold tracking-[-0.03em] !text-white" style={d(80)}>
-            International Standards. Local Expertise. Building Guyana’s Future.
+            International and Canadian Standards. Local Expertise. Building Guyana’s Future.
           </h1>
           <p className="hero-in mt-5 min-h-[2.6em] text-lg font-extrabold uppercase tracking-wide text-white md:text-2xl" style={d(170)}>
             Trusted partner in <span className="whitespace-nowrap text-[#3d94ff]">{text}<span aria-hidden className="ml-1 animate-[blink_0.8s_infinite] font-light">|</span></span>

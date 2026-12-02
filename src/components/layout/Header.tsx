@@ -51,12 +51,17 @@ export function Header() {
     >
       <div className="mx-auto flex h-[72px] w-full max-w-[1280px] items-center justify-between gap-6 px-5 sm:px-8 lg:h-20 lg:px-12">
         {/* Brand Logo */}
-        <Link href="/" className="flex shrink-0 items-center gap-3">
+        <Link href="/" className="flex shrink-0 flex-col items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/engrity-mark.svg" alt="" width={44} height={40} className="h-10 w-auto" />
-          <span className="leading-none">
-            <span className="block font-serif text-[1.65rem] font-bold tracking-tight text-navy">Engrity</span>
-            <span className="mt-1 block text-[0.68rem] font-extrabold uppercase tracking-[0.28em] text-brand-ink">Guyana</span>
+          <img 
+            src="/brand/engrity-logo.svg" 
+            alt="Engrity Guyana" 
+            width={44} 
+            height={40} 
+            className="h-12 w-auto" 
+          />
+          <span className="mt-1 font-serif text-[12px] font-bold tracking-wide text-navy leading-none">
+            Guyana
           </span>
         </Link>
 
