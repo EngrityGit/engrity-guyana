@@ -27,7 +27,7 @@ export function Footer() {
             </p>
             <ul className="mt-6 space-y-2 text-ink">
               {contact.email && <li className="flex items-center gap-2.5"><Mail aria-hidden className="size-4 text-brand" /><a className="hover:text-brand-ink" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
-              {contact.phone && <li className="flex items-center gap-2.5"><Phone aria-hidden className="size-4 text-brand" /><a className="hover:text-brand-ink" href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}>{contact.phone}</a></li>}
+              {/* {contact.phone && <li className="flex items-center gap-2.5"><Phone aria-hidden className="size-4 text-brand" /><a className="hover:text-brand-ink" href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}>{contact.phone}</a></li>} */}
               {contact.address && <li className="flex items-start gap-2.5"><MapPin aria-hidden className="mt-1 size-4 shrink-0 text-brand" />{contact.address}</li>}
             </ul>
             {socials.length > 0 && (
