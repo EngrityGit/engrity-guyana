@@ -6,6 +6,7 @@ import type { FAQ } from "@/content/services";
 import { PageHero } from "@/components/sections/PageHero";
 import { ListCards } from "@/components/sections/ListCards";
 import { Lifecycle } from "@/components/sections/Lifecycle";
+import { InspectionShowcase } from "@/components/sections/InspectionShowcase";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FaqSection } from "@/components/ui/Faq";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -36,6 +37,8 @@ export default function InspectionPage() {
         faqSchema(faqs),
       )} />
       <PageHero image="welding" eyebrow="Inspection & Testing" title="Ensuring Quality at Every Stage of Your Project" lead="Engrity Guyana provides inspection and quality assurance solutions for oil and gas, industrial and construction projects, from fabrication through construction, commissioning and operation. We help owners, engineering companies and contractors identify deficiencies, minimize rework and verify compliance with applicable requirements." crumbs={crumbs} icon={ScanSearch} ctas={[{ label: "Request Inspection Services", href: "/book-inspection" }, { label: "Book a Consultation", href: "/book-consultation", variant: "outline" }]} chips={["NDT", "Welding & piping", "QA/QC"]} />
+
+      <InspectionShowcase />
 
       <ListCards eyebrow="What we inspect" title="Inspection services for every scope" tone="surface" groups={[
         { title: "Oil & gas inspection", icon: Factory, items: ["Welding, piping and pipeline inspection", "Pressure vessel and storage tank inspection", "Non-destructive testing (NDT)", "Protective coating and corrosion inspection", "Hydrostatic and pressure testing inspection", "Vendor, third-party and in-service inspection"] },

@@ -17,8 +17,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [360, 640, 768, 1024, 1280, 1536, 1920],
     minimumCacheTTL: 60 * 60 * 24 * 30,
-    // Add remote hosts here if blog images are hosted elsewhere, e.g. { protocol: "https", hostname: "images.example.com" }
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "engrity.com" }, // <-- Added here
+    ],
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "gsap"],

@@ -35,6 +35,7 @@
  */
 
 import { images as IMG } from "./images";
+import { inspectionPosts } from "./blog-inspection";
 
 export type InlineImage = { src: string; alt: string };
 
@@ -67,6 +68,7 @@ export type Post = {
 };
 
 export const posts: Post[] = [
+  ...inspectionPosts,
   {
     slug: "what-is-independent-construction-compliance-verification",
     title: "What Is Independent Construction Compliance Verification — and Why Does It Matter?",

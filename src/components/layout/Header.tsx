@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { inspectionHref, inspectionServices } from "@/content/inspectionServices";
 import { services } from "@/content/services";
 import { mainNav } from "@/lib/site";
 import { lockScroll } from "@/lib/lenis";
@@ -82,8 +83,9 @@ export function Header() {
                     {item.label}
                     <ChevronDown aria-hidden className="size-4 transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180" />
                   </Link>
-                  <div className="invisible absolute top-full left-1/2 w-[560px] -translate-x-1/2 pt-3 opacity-0 transition-[opacity,visibility,translate] duration-300 [translate:-50%_8px] group-focus-within:visible group-focus-within:opacity-100 group-focus-within:[translate:-50%_0] group-hover:visible group-hover:opacity-100 group-hover:[translate:-50%_0]">
-                    <ul className="grid grid-cols-2 gap-1.5 rounded-3xl border border-line bg-white p-3 shadow-lift">
+                  <div className="invisible absolute top-full left-1/2 w-[760px] max-w-[94vw] -translate-x-1/2 pt-3 opacity-0 transition-[opacity,visibility,translate] duration-300 [translate:-50%_8px] group-focus-within:visible group-focus-within:opacity-100 group-focus-within:[translate:-50%_0] group-hover:visible group-hover:opacity-100 group-hover:[translate:-50%_0]">
+                    <div className="grid grid-cols-[1.25fr_1fr] gap-3 rounded-3xl border border-line bg-white p-3 shadow-lift">
+                    <ul className="grid content-start gap-1">
                       {activeServices.map((s) => (
                         <li key={s.slug}>
                           <Link href={s.href} className="flex gap-3 rounded-2xl p-3.5 transition-colors hover:bg-surface">
@@ -98,6 +100,19 @@ export function Header() {
                         </li>
                       ))}
                     </ul>
+                    <div className="rounded-2xl bg-surface p-3">
+                      <p className="px-3 py-2 font-bold text-brand-ink">Inspection services</p>
+                      <ul>
+                        {inspectionServices.map((s) => (
+                          <li key={s.slug}>
+                            <Link href={inspectionHref(s.slug)} aria-current={pathname === inspectionHref(s.slug) ? "page" : undefined} className="flex items-center gap-3 rounded-xl px-3 py-2 font-semibold text-ink hover:bg-white aria-[current=page]:bg-white">
+                              <s.icon aria-hidden className="size-4 text-brand" />{s.title}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    </div>
                   </div>
                 </li>
               ) : (
@@ -199,6 +214,15 @@ export function Header() {
                                 <span className="block text-xs leading-relaxed text-ink/70 line-clamp-1">{s.short}</span>
                               </div>
                             </Link>
+                            {s.slug === "inspection" && (
+                              <ul className="my-1 ml-7 border-l border-line pl-3">
+                                {inspectionServices.map((x) => (
+                                  <li key={x.slug}>
+                                    <Link href={inspectionHref(x.slug)} onClick={() => setOpen(false)} tabIndex={servicesOpen ? 0 : -1} className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-ink hover:bg-surface">{x.title}</Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </li>
                         ))}
                       </ul>
