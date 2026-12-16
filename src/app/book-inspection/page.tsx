@@ -5,11 +5,26 @@ import { breadcrumbSchema, graph, serviceSchema, webPageSchema } from "@/lib/sch
 import { BookingLayout } from "@/components/sections/BookingLayout";
 import { JsonLd } from "@/components/ui/JsonLd";
 
-const description = "Book an inspection in Guyana: welding, piping, pressure vessels, NDT, coatings, structural, civil, mechanical and electrical inspection, QA/QC support and turnover verification. Request a quotation online.";
+const description =
+  "Book certified inspection services in Guyana. Fast online quotations for welding, NDT, coatings, structural, electrical, and QA/QC turnover verification.";
+
 export const metadata: Metadata = buildMetadata({
-  title: "Book an Inspection in Guyana | Request an Inspection Quote",
-  absoluteTitle: true, description, path: "/book-inspection",
-  keywords: ["book inspection Guyana", "inspection quotation Guyana", "request NDT inspection Guyana", "QA/QC inspector Guyana"],
+  title: "Book an Inspection in Guyana | QA/QC & NDT | Engrity",
+  absoluteTitle: true,
+  description,
+  path: "/book-inspection",
+  keywords: [
+    "book inspection Guyana",
+    "inspection quotation Guyana",
+    "request NDT inspection Guyana",
+    "QA/QC inspector Guyana",
+    "welding inspection Guyana",
+    "pressure vessel inspection Guyana",
+    "coatings inspector Georgetown Guyana",
+    "electrical inspection Guyana",
+    "turnover verification services Guyana",
+    "third party inspection booking Guyana",
+  ],
 });
 const crumbs = [{ name: "Inspection & Testing", path: "/inspection" }, { name: "Book an Inspection", path: "/book-inspection" }];
 

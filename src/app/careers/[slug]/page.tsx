@@ -42,47 +42,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!vacancy) return {};
 
-  const title = `${vacancy.title} | Careers at Engrity Guyana`;
-  const description = `${vacancy.summary} Location: ${vacancy.location}. Apply now with Engrity Group Guyana.`;
-  const url = abs(`/careers/${vacancy.slug}`);
+  const title = `${vacancy.title} in Guyana | Engrity Careers`;
+  const description = `${vacancy.summary} Location: ${vacancy.location}, Guyana. Apply now with Engrity Group Guyana.`.slice(0, 158);
 
-  return {
-    ...buildMetadata({
-      title,
-      description,
-      path: `/careers/${vacancy.slug}`,
-      keywords: [
-        vacancy.title,
-        "Guyana jobs",
-        "jobs in Georgetown Guyana",
-        "oil and gas jobs Guyana",
-        vacancy.discipline,
-        ...(vacancy.tags || []),
-      ],
-    }),
-    openGraph: {
-      title,
-      description,
-      url,
-      type: "article",
-      images: [
-        {
-          url: abs("/images/og-careers.jpg"), // or standard site ogImage
-          width: 1200,
-          height: 630,
-          alt: `${vacancy.title} - Engrity Guyana`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-    alternates: {
-      canonical: url,
-    },
-  };
+  return buildMetadata({
+    title,
+    absoluteTitle: true,
+    description,
+    path: `/careers/${vacancy.slug}`,
+    keywords: [
+      vacancy.title,
+      `${vacancy.title} Guyana`,
+      "jobs in Georgetown Guyana",
+      "oil and gas jobs Guyana",
+      "Guyana local content hiring",
+      vacancy.discipline,
+      ...(vacancy.tags || []),
+    ],
+  });
 }
 
 /** Google for Jobs Schema generator */

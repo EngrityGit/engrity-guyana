@@ -14,12 +14,26 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Container, Section } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/Typography";
 import { Button } from "@/components/ui/Button";
+const description =
+  "Practical technical training in Guyana by Engrity: certified courses in QC, welding inspection, NDT, and quality management for local workforce upskilling.";
 
-const description = "Practical, industry-focused technical training in Guyana: QC and welding inspection fundamentals, NDT awareness, drawing interpretation, ITPs, construction quality management and industrial safety awareness.";
 export const metadata: Metadata = buildMetadata({
-  title: "Technical Training in Guyana | QC, Welding Inspection & NDT",
-  absoluteTitle: true, description, path: "/training",
-  keywords: ["technical training Guyana", "welding inspection training Guyana", "NDT training Guyana", "QC training Guyana", "corporate training Guyana", "industrial training Guyana"],
+  title: "Technical Training in Guyana | QC, Welding & NDT | Engrity",
+  absoluteTitle: true,
+  description,
+  path: "/training",
+  keywords: [
+    "technical training Guyana",
+    "welding inspection training Guyana",
+    "NDT training Georgetown Guyana",
+    "QC training courses Guyana",
+    "corporate technical training Guyana",
+    "Guyana local content training programs",
+    "oil and gas technical courses Guyana",
+    "QA QC certification Guyana",
+    "construction quality management training Guyana",
+    "industrial quality training Georgetown",
+  ],
 });
 const crumbs = [{ name: "Technical Training", path: "/training" }];
 const faqs: FAQ[] = [

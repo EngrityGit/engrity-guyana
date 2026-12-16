@@ -27,12 +27,24 @@ import type { ImageKey } from "@/data/images";
 import { getPosts } from "@/lib/blog";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Engrity Guyana | Inspection, QA/QC, Compliance Verification, Training & Staffing in Guyana",
+  title: "Engrity Guyana | QA/QC Inspection, Compliance & Staffing",
   absoluteTitle: true,
   description:
-    "Engrity Guyana is a trusted partner for quality control and inspection, independent compliance verification, technical training and skilled staffing in Guyana — backed by 15 years of Canadian industry experience.",
+    "Guyana's trusted provider of QA/QC, third-party inspection, compliance verification, and certified technical staffing for local oil, gas, and infrastructure.",
   path: "/",
-  keywords: ["quality control and inspection companies in Guyana", "inspection services Guyana", "compliance verification Guyana", "technical training Guyana", "skilled staffing Guyana", "oil and gas inspection Guyana"],
+  keywords: [
+    "inspection services Guyana",
+    "QA QC companies in Guyana",
+    "oil and gas inspection Guyana",
+    "compliance verification Guyana",
+    "skilled technical staffing Guyana",
+    "Guyana local content certified staffing",
+    "technical training Georgetown Guyana",
+    "third party inspection Guyana",
+    "NDT inspection services Guyana",
+    "quality assurance Georgetown Guyana",
+    "shorebase inspection Guyana"
+  ]
 });
 
 const serviceImages: Record<string, ImageKey> = { inspection: "welding", compliance: "crane", training: "training", staffing: "weldingPost", careers: "steelCrew" };

@@ -5,11 +5,26 @@ import { breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 import { BookingLayout } from "@/components/sections/BookingLayout";
 import { JsonLd } from "@/components/ui/JsonLd";
 
-const description = "Book a consultation with Engrity Guyana to discuss inspection, independent compliance verification, technical training, staffing or partnerships. Choose a preferred date, time and meeting format.";
+const description =
+  "Schedule a consultation with Engrity Guyana to discuss QA/QC, compliance verification, technical training, or local staffing. Book your meeting online today.";
+
 export const metadata: Metadata = buildMetadata({
-  title: "Book a Consultation | Engrity Guyana",
-  absoluteTitle: true, description, path: "/book-consultation",
-  keywords: ["book consultation Guyana", "technical consultation Guyana", "compliance verification consultation", "training consultation Guyana"],
+  title: "Book a QA/QC & Technical Consultation | Engrity Guyana",
+  absoluteTitle: true,
+  description,
+  path: "/book-consultation",
+  keywords: [
+    "book consultation Guyana",
+    "technical consultation Guyana",
+    "QA QC consultation Georgetown",
+    "compliance verification meeting Guyana",
+    "inspection advisory services Guyana",
+    "local content consultation Guyana",
+    "technical training consultation Guyana",
+    "oil and gas engineering consultation Guyana",
+    "workforce staffing consultation Guyana",
+    "schedule meeting Engrity Guyana",
+  ],
 });
 const crumbs = [{ name: "Contact Us", path: "/contact" }, { name: "Book a Consultation", path: "/book-consultation" }];
 

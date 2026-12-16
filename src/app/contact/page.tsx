@@ -11,11 +11,26 @@ import { CheckList } from "@/components/ui/CheckList";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Container, Section } from "@/components/ui/Container";
 
-const description = "Contact Engrity Guyana to request an inspection quotation, discuss an infrastructure project, arrange independent compliance verification, request corporate training, hire personnel or explore careers.";
+const description =
+  "Contact Engrity in Georgetown for QA/QC and inspection quotes, compliance verification, corporate training, or skilled technical staffing across Guyana.";
+
 export const metadata: Metadata = buildMetadata({
-  title: "Contact Engrity Guyana | Request a Quote or Proposal",
-  absoluteTitle: true, description, path: "/contact",
-  keywords: ["contact Engrity Guyana", "inspection quotation Guyana", "request a proposal Guyana"],
+  title: "Contact Engrity Guyana | Inspection & QA/QC Quotes",
+  absoluteTitle: true,
+  description,
+  path: "/contact",
+  keywords: [
+    "contact Engrity Guyana",
+    "inspection quotation Guyana",
+    "QA QC quote Guyana",
+    "request a proposal Guyana",
+    "hire inspectors Guyana",
+    "oil and gas inspection quote Guyana",
+    "technical staffing inquiry Georgetown",
+    "compliance verification quote Guyana",
+    "corporate technical training Guyana",
+    "inspection services contact Georgetown"
+  ],
 });
 const crumbs = [{ name: "Contact Us", path: "/contact" }];
 

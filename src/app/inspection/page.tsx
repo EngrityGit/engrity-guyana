@@ -13,11 +13,25 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Container, Section } from "@/components/ui/Container";
 import { standards } from "@/content/services";
 
-const description = "Inspection and testing in Guyana: welding, piping, pressure vessels, NDT, coatings, structural, civil, mechanical and electrical inspection, plus QA/QC support, ITPs and turnover verification.";
+const description =
+  "Certified inspection and testing in Guyana: QA/QC, welding, NDT, piping, structural, and API inspections for local energy and infrastructure projects.";
+
 export const metadata: Metadata = buildMetadata({
-  title: "Inspection & Testing Services in Guyana | QA/QC & NDT",
-  absoluteTitle: true, description, path: "/inspection",
-  keywords: ["inspection services Guyana", "NDT Guyana", "welding inspection Guyana", "third-party inspection Guyana", "QA/QC Guyana", "pressure vessel inspection", "coating inspection Guyana"],
+  title: "Inspection & Testing in Guyana | QA/QC & NDT | Engrity",
+  absoluteTitle: true,
+  description,
+  path: "/inspection",
+  keywords: [
+    "inspection services Guyana",
+    "NDT Guyana",
+    "welding inspection Guyana",
+    "third party inspection Georgetown",
+    "QA QC inspection Guyana",
+    "API 510 570 inspection Guyana",
+    "structural steel inspection Demerara",
+    "shorebase inspection Guyana",
+    "pipeline inspection Guyana",
+  ],
 });
 const crumbs = [{ name: "Inspection & Testing", path: "/inspection" }];
 const faqs: FAQ[] = [

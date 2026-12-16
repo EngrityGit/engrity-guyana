@@ -13,11 +13,26 @@ import { CheckList } from "@/components/ui/CheckList";
 import { Container, Section } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/Typography";
 
-const description = "Skilled technical staffing in Guyana: engineers, QA/QC and NDT personnel, HSE, supervisors, welders, pipefitters, electricians and more — with competency screening and credential verification.";
+const description =
+  "Skilled technical staffing in Guyana by Engrity. Pre-vetted engineers, QA/QC inspectors, NDT personnel, HSE, and certified trades for local energy projects.";
+
 export const metadata: Metadata = buildMetadata({
-  title: "Skilled Staffing in Guyana | Technical & Trades Recruitment",
-  absoluteTitle: true, description, path: "/staffing",
-  keywords: ["technical staffing Guyana", "skilled trades recruitment Guyana", "welders Guyana", "QA/QC inspectors Guyana", "oil and gas staffing Guyana", "contract staffing Guyana"],
+  title: "Skilled Technical & Trades Staffing in Guyana | Engrity",
+  absoluteTitle: true,
+  description,
+  path: "/staffing",
+  keywords: [
+    "technical staffing Guyana",
+    "skilled trades recruitment Guyana",
+    "QA QC inspectors Guyana",
+    "oil and gas staffing Georgetown",
+    "welders and pipefitters Guyana",
+    "local content workforce Guyana",
+    "engineering recruitment agency Guyana",
+    "contract technical staffing Guyana",
+    "NDT technicians hire Guyana",
+    "shorebase labor supply Guyana",
+  ],
 });
 const crumbs = [{ name: "Skilled Staffing", path: "/staffing" }];
 const faqs: FAQ[] = [

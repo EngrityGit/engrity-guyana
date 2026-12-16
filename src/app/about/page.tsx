@@ -12,10 +12,29 @@ import { Stat } from "@/components/ui/Counter";
 import { SectionHeading } from "@/components/ui/Typography";
 import { JsonLd } from "@/components/ui/JsonLd";
 
-const title = "About Engrity Guyana — Global Experience. Local Commitment.";
-const description = "Engrity Guyana is an initiative of Engrity Group, a Canadian technical services organization established in 2011, bringing international inspection, QA/QC and training expertise to Guyana.";
-export const metadata: Metadata = buildMetadata({ title: "About Us — Global Experience. Local Commitment.", description, path: "/about", keywords: ["about Engrity Guyana", "Engrity Group Canada", "QA/QC company Guyana"] });
+const title = "About Engrity Guyana | Local QA/QC & Inspection Leader";
 
+const description =
+  "Discover Engrity Guyana. We bring 15+ years of Canadian QA/QC and inspection expertise to support Guyana's energy growth, local content, and technical talent.";
+
+export const metadata: Metadata = buildMetadata({
+  title,
+  absoluteTitle: true,
+  description,
+  path: "/about",
+  keywords: [
+    "about Engrity Guyana",
+    "QA QC company Guyana",
+    "QC companies in Guyana",
+    "inspection engineering firm Georgetown",
+    "Guyana local content partner QA QC",
+    "third party inspection company Guyana",
+    "technical services provider Guyana",
+    "Engrity Guyana oil and gas",
+    "certified inspection agency Guyana",
+    "quality assurance company Georgetown Guyana",
+  ],
+});
 const crumbs = [{ name: "About Us", path: "/about" }];
 const values = [
   { icon: Award, title: "Quality and technical excellence", text: "High standards in every inspection, assessment and training programme." },

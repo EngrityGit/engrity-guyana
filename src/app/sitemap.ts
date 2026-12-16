@@ -6,10 +6,13 @@ import { vacancies } from "@/data/listings";
 
 const BUILD = new Date();
 
-const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
-  { path: "/", priority: 1, changeFrequency: "weekly" },
+const staticPages: {
+  path: string;
+  priority: number;
+  changeFrequency: "weekly" | "monthly" | "yearly";
+}[] = [
+  { path: "/", priority: 1.0, changeFrequency: "weekly" },
   { path: "/inspection", priority: 0.9, changeFrequency: "monthly" },
-  ...inspectionServices.map((s) => ({ path: inspectionHref(s.slug), priority: 0.8, changeFrequency: "monthly" as const })),
   { path: "/compliance", priority: 0.9, changeFrequency: "monthly" },
   { path: "/training", priority: 0.8, changeFrequency: "monthly" },
   { path: "/staffing", priority: 0.8, changeFrequency: "monthly" },
@@ -26,18 +29,26 @@ const pages: { path: string; priority: number; changeFrequency: "weekly" | "mont
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getPosts();
-  const latest = posts[0] ? new Date(posts[0].updated ?? posts[0].date) : BUILD;
+  const latestPost = posts[0] ? new Date(posts[0].updated ?? posts[0].date) : BUILD;
 
   return [
-    // Static Pages
-    ...pages.map((p) => ({
+    // 1. Static Core Pages
+    ...staticPages.map((p) => ({
       url: abs(p.path),
-      lastModified: p.path === "/blog" ? latest : BUILD,
+      lastModified: p.path === "/blog" ? latestPost : BUILD,
       changeFrequency: p.changeFrequency,
       priority: p.priority,
     })),
 
-    // Dynamic Job Vacancies
+    // 2. Dynamic Inspection Services (/inspection/[slug])
+    ...inspectionServices.map((s) => ({
+      url: abs(inspectionHref(s.slug)),
+      lastModified: BUILD,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
+
+    // 3. Dynamic Job Vacancies (/careers/[slug])
     ...vacancies.map((v) => ({
       url: abs(`/careers/${v.slug}`),
       lastModified: new Date(v.posted),
@@ -45,15 +56,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
 
-    // Dynamic Blog Posts with Images
+    // 4. Dynamic Blog Posts (/blog/[slug])
     ...posts.map((p) => ({
       url: abs(`/blog/${p.slug}`),
       lastModified: new Date(p.updated ?? p.date),
       changeFrequency: "monthly" as const,
       priority: 0.6,
-      ...(p.cover.src.endsWith(".svg")
-        ? {}
-        : { images: [p.cover.src.startsWith("http") ? p.cover.src : abs(p.cover.src)] }),
+      ...(p.cover?.src && !p.cover.src.endsWith(".svg")
+        ? { images: [p.cover.src.startsWith("http") ? p.cover.src : abs(p.cover.src)] }
+        : {}),
     })),
   ];
 }

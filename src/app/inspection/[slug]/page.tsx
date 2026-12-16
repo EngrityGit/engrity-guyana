@@ -21,7 +21,14 @@ export const generateStaticParams = () => inspectionServices.map((s) => ({ slug:
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = find((await params).slug);
   if (!s) return {};
-  return buildMetadata({ title: s.seoTitle, absoluteTitle: true, description: `${s.h1}: ${s.short} ${s.lead}`.slice(0, 158), path: inspectionHref(s.slug), keywords: s.keywords });
+
+  return buildMetadata({
+    title: s.seoTitle,
+    absoluteTitle: true,
+    description: s.metaDescription,
+    path: inspectionHref(s.slug),
+    keywords: s.keywords,
+  });
 }
 
 export default async function InspectionServicePage({ params }: Props) {

@@ -17,11 +17,26 @@ import { Container, Section } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/Typography";
 import { formatDate } from "@/lib/utils";
 
-const description = "Build a career in Guyana’s oil and gas, industrial and construction sectors. Join the Engrity Guyana talent network, explore vacancies and technical training, and learn about our graduate development initiative.";
+const description =
+  "Explore oil & gas, QA/QC, and technical careers at Engrity Guyana. Apply for open vacancies, join our talent network, and access graduate training programs.";
+
 export const metadata: Metadata = buildMetadata({
-  title: "Careers in Guyana | Oil & Gas, Industrial & Construction Jobs",
-  absoluteTitle: true, description, path: "/careers",
-  keywords: ["jobs in Guyana", "oil and gas careers Guyana", "QA/QC jobs Guyana", "welding jobs Guyana", "engineering graduate jobs Guyana", "construction jobs Guyana"],
+  title: "Engrity Guyana Careers | Oil & Gas, QA/QC & Tech Jobs",
+  absoluteTitle: true,
+  description,
+  path: "/careers",
+  keywords: [
+    "jobs in Guyana",
+    "oil and gas careers Guyana",
+    "QA QC jobs Guyana",
+    "inspection jobs Guyana",
+    "oil and gas job vacancies Georgetown",
+    "engineering graduate jobs Guyana",
+    "welding inspector jobs Guyana",
+    "NDT technician jobs Guyana",
+    "technical training and careers Georgetown",
+    "Guyana local content employment",
+  ],
 });
 const crumbs = [{ name: "Careers", path: "/careers" }];
 const faqs: FAQ[] = [

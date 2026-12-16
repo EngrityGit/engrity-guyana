@@ -14,11 +14,26 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Container, Section } from "@/components/ui/Container";
 
-const description = "Insights from Engrity Guyana on inspection, NDT, QA/QC, independent compliance verification, technical training and building local workforce capability in Guyana.";
+const description =
+  "Explore insights from Engrity Guyana on QA/QC, NDT inspection, compliance standards, and technical workforce development across Guyana's energy sector.";
+
 export const metadata: Metadata = buildMetadata({
-  title: "Blog & Insights | Inspection, QA/QC, Compliance & Training in Guyana",
-  absoluteTitle: true, description, path: "/blog",
-  keywords: ["inspection blog Guyana", "QA/QC insights", "NDT explained", "compliance verification guide", "technical training Guyana"],
+  title: "Engrity Guyana Blog | QA/QC, Inspection & Compliance",
+  absoluteTitle: true,
+  description,
+  path: "/blog",
+  keywords: [
+    "inspection blog Guyana",
+    "QA QC articles Guyana",
+    "Guyana oil and gas technical insights",
+    "NDT inspection guides Guyana",
+    "construction compliance standards Guyana",
+    "local content workforce training Guyana",
+    "engineering quality control Georgetown",
+    "Guyana industrial inspection news",
+    "technical training updates Guyana",
+    "welding inspection articles Guyana",
+  ],
 });
 const crumbs = [{ name: "Blog", path: "/blog" }];
 

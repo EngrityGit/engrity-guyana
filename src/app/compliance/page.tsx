@@ -11,11 +11,26 @@ import { FaqSection } from "@/components/ui/Faq";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Container, Section } from "@/components/ui/Container";
 
-const description = "Independent construction compliance verification in Guyana for government agencies, project owners, developers and funders: quality audits, workmanship and material review, milestone verification and handover assessment.";
+const description =
+  "Engrity provides independent construction compliance verification, audits, and QA/QC supervision for infrastructure and energy projects across Guyana.";
+
 export const metadata: Metadata = buildMetadata({
-  title: "Independent Construction Compliance Verification in Guyana",
-  absoluteTitle: true, description, path: "/compliance",
-  keywords: ["construction compliance verification Guyana", "independent construction audit Guyana", "infrastructure quality assurance Guyana", "project verification Guyana", "construction supervision Guyana"],
+  title: "Construction Compliance Verification in Guyana | Engrity",
+  absoluteTitle: true,
+  description,
+  path: "/compliance",
+  keywords: [
+    "construction compliance verification Guyana",
+    "independent construction audit Guyana",
+    "infrastructure quality assurance Guyana",
+    "project verification Guyana",
+    "construction supervision Guyana",
+    "third party construction inspection Guyana",
+    "QA QC construction audit Georgetown",
+    "shorebase construction compliance Guyana",
+    "civil engineering quality control Guyana",
+    "Guyana building code and standards audit"
+  ]
 });
 const crumbs = [{ name: "Compliance Verification", path: "/compliance" }];
 const href = `/book-consultation?topic=${encodeURIComponent(contactTopics[2])}`;
