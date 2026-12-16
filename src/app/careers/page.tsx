@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Briefcase, ClipboardCheck, GraduationCap, HardHat, HeartPulse, FolderKanban, Cog, BriefcaseBusiness } from "lucide-react";
 import { buildMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, faqSchema, graph, webPageSchema } from "@/lib/schema";
@@ -66,14 +67,29 @@ export default function CareersPage() {
             {vacancies.length === 0 ? (
               <EmptyState icon={BriefcaseBusiness} title="No vacancies are open right now" text="We do not have any open positions at the moment. Join our talent network below and we will consider your profile for suitable future opportunities." action={<Button href="#register" arrow={false}>Register your profile</Button>} />
             ) : (
-              <ul className="grid gap-4 md:grid-cols-2">
+              <ul className="grid gap-6 md:grid-cols-2">
                 {vacancies.map((v) => (
-                  <li key={v.title + v.posted} className="flex flex-col rounded-card bg-white p-7">
-                    <p className="text-sm font-bold text-brand-ink">{v.type} · {v.location}</p>
-                    <h3 className="mt-1 text-xl font-extrabold">{v.title}</h3>
-                    <p className="mt-2">{v.summary}</p>
-                    <p className="mt-3 text-sm text-ink/80">Posted {formatDate(v.posted)}</p>
-                    <div className="mt-5"><Button href={v.applyUrl ?? "#register"} arrow={false}>Apply</Button></div>
+                  <li key={v.slug} className="flex flex-col justify-between rounded-card bg-white p-7 border border-ink/5 shadow-sm hover:shadow-md transition-shadow">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-sm font-bold text-brand-ink">{v.type} · {v.location}</p>
+                        {v.urgent && (
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
+                            Urgent
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="mt-2 text-xl font-extrabold">
+                        <Link href={`/careers/${v.slug}`} className="hover:text-brand transition-colors">
+                          {v.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-2 text-ink/80 text-sm leading-relaxed">{v.summary}</p>
+                      <p className="mt-4 text-xs font-semibold text-ink/60">Posted {formatDate(v.posted)}</p>
+                    </div>
+                    <div className="mt-6 flex items-center gap-3">
+                      <Button href={`/careers/${v.slug}`}>View Details & Apply</Button>
+                    </div>
                   </li>
                 ))}
               </ul>

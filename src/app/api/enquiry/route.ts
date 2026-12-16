@@ -53,11 +53,21 @@ export async function POST(req: Request) {
     return fail("Please take a moment to complete the form and try again.");
   }
 
-  // 4. Validate fields & extract attachments
+  // 4. Extract Job/Vacancy context if submitted from a specific career page
+  const specificRole = String(
+    fd.get("position") || fd.get("jobTitle") || fd.get("_jobTitle") || ""
+  ).trim().slice(0, 100);
+
+  // 5. Validate fields & extract attachments
   const fieldErrors: Record<string, string> = {};
   const rows: { label: string; value: string }[] = [];
   const attachments: { filename: string; content: Buffer }[] = [];
   let senderEmail = "";
+
+  // If applied to a specific role, pin it to the top of the summary rows
+  if (specificRole) {
+    rows.push({ label: "Position Applied For", value: specificRole });
+  }
 
   for (const f of def.fields) {
     const raw = fd.get(f.name);
@@ -116,48 +126,75 @@ export async function POST(req: Request) {
   const replyTo = senderEmail || String(fd.get("email") ?? "").trim();
   const page = String(fd.get("_page") ?? "").slice(0, 200);
   const senderName = String(fd.get("name") ?? "Website Visitor").slice(0, 80);
-  const subject = `[${site.name}] ${def.subject} — ${senderName}`;
 
-  // 5. Build HTML & Plaintext Content
+  // Dynamic subject line: includes the job title if available
+  const subjectRolePart = specificRole ? `Application: ${specificRole}` : def.subject;
+  const subject = `[${site.name}] ${subjectRolePart} — ${senderName}`;
+
+  // 6. Build HTML & Plaintext Content
   const html = `
-    <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #1b1b1b; max-width: 600px;">
-      <h2 style="color: #0068eb;">${esc(def.subject)}</h2>
-      <table cellpadding="8" style="width: 100%; border-collapse: collapse;">
+    <div style="font-family: Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1e293b; max-width: 620px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px;">
+      <div style="border-bottom: 2px solid #0068eb; padding-bottom: 12px; margin-bottom: 16px;">
+        <h2 style="color: #0068eb; margin: 0 0 4px 0; font-size: 20px;">
+          ${esc(specificRole ? `New Application: ${specificRole}` : def.subject)}
+        </h2>
+        <p style="margin: 0; color: #64748b; font-size: 14px;">Received via ${esc(site.name)} website</p>
+      </div>
+
+      <table cellpadding="10" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
         <tbody>
           ${rows
             .map(
               (r) => `
             <tr>
-              <td style="border-bottom: 1px solid #e3e8f3; font-weight: bold; width: 35%;">${esc(r.label)}</td>
-              <td style="border-bottom: 1px solid #e3e8f3; white-space: pre-wrap;">${esc(r.value)}</td>
+              <td style="border-bottom: 1px solid #f1f5f9; font-weight: 600; width: 35%; color: #334155; font-size: 14px;">${esc(r.label)}</td>
+              <td style="border-bottom: 1px solid #f1f5f9; color: #0f172a; font-size: 14px; white-space: pre-wrap;">${esc(r.value)}</td>
             </tr>`
             )
             .join("")}
         </tbody>
       </table>
-      <p style="color: #71717a; font-size: 12px; margin-top: 20px;">
-        Submitted from: ${esc(page || "Direct")} · ${new Date().toUTCString()}
-      </p>
+
+      ${
+        attachments.length
+          ? `<div style="margin-top: 16px; padding: 12px; background-color: #f8fafc; border-radius: 6px; font-size: 13px; color: #475569;">
+              📎 <strong>Attached Resume:</strong> ${esc(attachments[0].filename)}
+            </div>`
+          : ""
+      }
+
+      <div style="color: #94a3b8; font-size: 12px; margin-top: 24px; padding-top: 12px; border-top: 1px solid #f1f5f9;">
+        Submitted from: <a href="${esc(page)}" style="color: #64748b;">${esc(page || "Direct")}</a> · ${new Date().toUTCString()}
+      </div>
     </div>
   `.trim();
 
-  const text = `${def.subject}\n\n` + rows.map((r) => `${r.label}: ${r.value}`).join("\n");
+  const text = `${def.subject}${specificRole ? ` - ${specificRole}` : ""}\n\n` +
+    rows.map((r) => `${r.label}: ${r.value}`).join("\n") +
+    (attachments.length ? `\n\nAttached: ${attachments[0].filename}` : "");
 
-  // 6. Send directly via Google SMTP
+  // 7. Send directly via Google SMTP
   try {
+    const port = Number(process.env.SMTP_PORT) || 465;
+    const isSecure = port === 465;
+
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST || "smtp.gmail.com",
-      port: Number(process.env.SMTP_PORT) || 465,
-      secure: true, // true for port 465
+      port,
+      secure: isSecure, // true for 465, false for 587
       auth: {
         user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+        pass: process.env.SMTP_PASS, // Google 16-character App Password
       },
+      connectionTimeout: 10000, // 10s timeout to prevent serverless hanging
+      greetingTimeout: 10000,
     });
+
+    const destination = process.env.INQUIRY_TO_EMAIL || process.env.SMTP_USER;
 
     await transporter.sendMail({
       from: `"${site.name} Inquiries" <${process.env.SMTP_USER}>`,
-      to: process.env.INQUIRY_TO_EMAIL || process.env.SMTP_USER,
+      to: destination,
       replyTo: replyTo || undefined,
       subject,
       text,
@@ -168,6 +205,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   } catch (err: any) {
     console.error("[SMTP ERROR]:", err?.message || err);
-    return fail("We could not send your request right now. Please try again shortly or contact us directly.", 500);
+    return fail(
+      "We could not send your request right now. Please try again shortly or contact us directly.",
+      500
+    );
   }
 }
